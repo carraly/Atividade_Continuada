@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.Period;
 
-public class Segurado implements Serializable {
+public abstract class Segurado implements Registro {
     private String nome;
     private Endereco endereco;
     private LocalDate dataCriacao;
@@ -59,4 +59,6 @@ public class Segurado implements Serializable {
     public void debitarBonus(BigDecimal valor) {
         bonus = bonus.subtract(valor);
     }
+
+    public abstract boolean isEmpresa();
 }

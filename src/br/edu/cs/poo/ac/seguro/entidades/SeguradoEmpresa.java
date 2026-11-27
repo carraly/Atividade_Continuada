@@ -46,4 +46,14 @@ public class SeguradoEmpresa extends Segurado {
     public void setDataAbertura(LocalDate dataAbertura) {
         super.setDataCriacao(dataAbertura);
     }
+
+    @Override
+    public String getIdUnico() {
+        return cnpj;
+    }
+
+    @Override
+    public boolean isEmpresa() {
+        return true;
+    }
 }

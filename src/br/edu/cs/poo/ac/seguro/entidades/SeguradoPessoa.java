@@ -36,4 +36,14 @@ public class SeguradoPessoa extends Segurado {
     public void setDataNascimento(LocalDate dataNascimento) {
         super.setDataCriacao(dataNascimento);
     }
+
+    @Override
+    public String getIdUnico() {
+        return cpf;
+    }
+
+    @Override
+    public boolean isEmpresa() {
+        return false;
+    }
 }
