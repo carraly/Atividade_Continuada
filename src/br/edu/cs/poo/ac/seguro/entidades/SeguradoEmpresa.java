@@ -8,8 +8,8 @@ public class SeguradoEmpresa extends Segurado {
     private double faturamento;
     private boolean ehLocadoraDeVeiculos;
 
-    public SeguradoEmpresa(String nome, Endereco endereco, LocalDate dataCriacao, BigDecimal bonus, String cnpj, double faturamento, boolean ehLocadoraDeVeiculos) {
-        super(nome, endereco, dataCriacao, bonus);
+    public SeguradoEmpresa(String nome, Endereco endereco, LocalDate dataAbertura, BigDecimal bonus, String cnpj, double faturamento, boolean ehLocadoraDeVeiculos) {
+        super(nome, endereco, dataAbertura, bonus);
         this.cnpj = cnpj;
         this.faturamento = faturamento;
         this.ehLocadoraDeVeiculos = ehLocadoraDeVeiculos;
@@ -31,11 +31,11 @@ public class SeguradoEmpresa extends Segurado {
         this.faturamento = faturamento;
     }
 
-    public Boolean getEhLocadoraDeVeiculos() {
+    public boolean getEhLocadoraDeVeiculos() {
         return ehLocadoraDeVeiculos;
     }
 
-    public void setEhLocadoraDeVeiculos(Boolean ehLocadoraDeVeiculos) {
+    public void setEhLocadoraDeVeiculos(boolean ehLocadoraDeVeiculos) {
         this.ehLocadoraDeVeiculos = ehLocadoraDeVeiculos;
     }
 
