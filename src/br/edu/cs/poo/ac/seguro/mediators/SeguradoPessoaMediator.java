@@ -1,5 +1,9 @@
 package br.edu.cs.poo.ac.seguro.mediators;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
 import br.edu.cs.poo.ac.seguro.daos.SeguradoPessoaDAO;
 import br.edu.cs.poo.ac.seguro.entidades.SeguradoPessoa;
 
@@ -62,6 +66,17 @@ public class SeguradoPessoaMediator {
 	}
 	public SeguradoPessoa buscarSeguradoPessoa(String cpf) {
 		return seguradoPessoaDAO.buscar(cpf);
+	}
+	public List<SeguradoPessoa> listarSeguradosPessoa() {
+		List<SeguradoPessoa> lista = new ArrayList<>();
+		Serializable[] objetos = seguradoPessoaDAO.buscarTodos();
+
+		for (Serializable objeto : objetos) {
+			if (objeto instanceof SeguradoPessoa) {
+				lista.add((SeguradoPessoa) objeto);
+			}
+		}
+		return lista;
 	}
 	public String validarSeguradoPessoa(SeguradoPessoa seg) {
 		if (StringUtils.ehNuloOuBranco(seg.getNome()) == true) {
