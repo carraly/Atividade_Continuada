@@ -3,6 +3,7 @@ package br.edu.cs.poo.ac.seguro.telas;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 import javax.swing.BoxLayout;
@@ -11,6 +12,7 @@ import javax.swing.JComboBox;
 import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
@@ -31,9 +33,11 @@ public class TelaApolice extends JFrame {
     private final JFormattedTextField campoFranquia = GuiUtils.criarCampoDecimal();
     private final JFormattedTextField campoPremio = GuiUtils.criarCampoDecimal();
     private final JFormattedTextField campoMaximoSegurado = GuiUtils.criarCampoDecimal();
+    private final JSpinner campoDataInicioVigencia = GuiUtils.criarCampoData();
 
     private final JTable tabela = GuiUtils.criarTabela(
-            "N\u00FAmero", "Ve\u00EDculo", "Franquia", "Pr\u00EAmio", "M\u00E1ximo segurado");
+            "N\u00FAmero", "Ve\u00EDculo", "Franquia", "Pr\u00EAmio", "M\u00E1ximo segurado",
+            "In\u00EDcio da vig\u00EAncia");
 
     public TelaApolice() {
         super("Cadastro de Ap\u00F3lice");
@@ -87,6 +91,7 @@ public class TelaApolice extends JFrame {
         linha++;
 
         GuiUtils.adicionarCampo(grupo, 0, linha, "Valor m\u00E1ximo segurado:", campoMaximoSegurado);
+        GuiUtils.adicionarCampo(grupo, 2, linha, "In\u00EDcio da vig\u00EAncia:", campoDataInicioVigencia);
         linha++;
 
         JButton btnAtualizar = GuiUtils.criarBotao("Atualizar lista de ve\u00EDculos", GuiUtils.COR_CINZA);
@@ -135,7 +140,8 @@ public class TelaApolice extends JFrame {
                 veiculo,
                 GuiUtils.formatarMoeda(apolice.getValorFranquia()),
                 GuiUtils.formatarMoeda(apolice.getValorPremio()),
-                GuiUtils.formatarMoeda(apolice.getValorMaximoSegurado())
+                GuiUtils.formatarMoeda(apolice.getValorMaximoSegurado()),
+                GuiUtils.formatarData(apolice.getDataInicioVigencia())
             });
         }
     }
@@ -230,9 +236,10 @@ public class TelaApolice extends JFrame {
         BigDecimal franquia = GuiUtils.lerBigDecimal(campoFranquia);
         BigDecimal premio = GuiUtils.lerBigDecimal(campoPremio);
         BigDecimal maximoSegurado = GuiUtils.lerBigDecimal(campoMaximoSegurado);
+        LocalDate dataInicioVigencia = GuiUtils.lerData(campoDataInicioVigencia);
 
-        Apolice apolice = new Apolice(veiculo, franquia, premio, maximoSegurado);
-        apolice.setNumero(numero);
+        Apolice apolice = new Apolice(numero, veiculo, franquia, premio,
+                maximoSegurado, dataInicioVigencia);
 
         String erro = apoliceMediator.validarApolice(apolice);
         if (erro != null) {
@@ -252,6 +259,7 @@ public class TelaApolice extends JFrame {
         GuiUtils.definirBigDecimal(campoFranquia, apolice.getValorFranquia());
         GuiUtils.definirBigDecimal(campoPremio, apolice.getValorPremio());
         GuiUtils.definirBigDecimal(campoMaximoSegurado, apolice.getValorMaximoSegurado());
+        GuiUtils.definirData(campoDataInicioVigencia, apolice.getDataInicioVigencia());
     }
 
     private void limparFormulario() {
@@ -260,6 +268,7 @@ public class TelaApolice extends JFrame {
         GuiUtils.definirBigDecimal(campoFranquia, BigDecimal.ZERO);
         GuiUtils.definirBigDecimal(campoPremio, BigDecimal.ZERO);
         GuiUtils.definirBigDecimal(campoMaximoSegurado, BigDecimal.ZERO);
+        GuiUtils.definirData(campoDataInicioVigencia, LocalDate.now());
         tabela.clearSelection();
         campoNumero.requestFocusInWindow();
     }

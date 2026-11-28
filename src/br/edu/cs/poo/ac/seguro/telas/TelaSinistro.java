@@ -246,8 +246,8 @@ public class TelaSinistro extends JFrame {
         BigDecimal valor = GuiUtils.lerBigDecimal(campoValorSinistro);
         TipoSinistro tipo = (TipoSinistro) campoTipo.getSelectedItem();
 
-        Sinistro sinistro = new Sinistro(veiculo, dataHoraSinistro, dataHoraRegistro, usuario, valor, tipo);
-        sinistro.setNumero(numero);
+        Sinistro sinistro = new Sinistro(numero, veiculo, dataHoraSinistro,
+                dataHoraRegistro, usuario, valor, tipo);
 
         String erro = sinistroMediator.validarSinistro(sinistro);
         if (erro != null) {

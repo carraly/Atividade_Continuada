@@ -20,6 +20,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import br.edu.cs.poo.ac.seguro.entidades.CategoriaVeiculo;
+import br.edu.cs.poo.ac.seguro.entidades.Segurado;
 import br.edu.cs.poo.ac.seguro.entidades.SeguradoEmpresa;
 import br.edu.cs.poo.ac.seguro.entidades.SeguradoPessoa;
 import br.edu.cs.poo.ac.seguro.entidades.Veiculo;
@@ -174,18 +175,17 @@ public class TelaVeiculo extends JFrame {
 
         List<Veiculo> veiculos = veiculoMediator.listarVeiculos();
         for (Veiculo veiculo : veiculos) {
-            String proprietario = "";
-            if (veiculo.getProprietarioEmpresa() != null) {
-                proprietario = veiculo.getProprietarioEmpresa().getNome();
-            } else if (veiculo.getProprietarioPessoa() != null) {
-                proprietario = veiculo.getProprietarioPessoa().getNome();
+            Segurado proprietario = veiculo.getProprietario();
+            String nomeProprietario = "";
+            if (proprietario != null) {
+                nomeProprietario = proprietario.getNome();
             }
 
             modelo.addRow(new Object[] {
                 GuiUtils.formatarPlaca(veiculo.getPlaca()),
                 veiculo.getAno(),
                 veiculo.getCategoria() == null ? "" : veiculo.getCategoria().getNome(),
-                proprietario
+                nomeProprietario
             });
         }
     }
@@ -280,12 +280,14 @@ public class TelaVeiculo extends JFrame {
         int ano = ((Number) campoAno.getValue()).intValue();
         CategoriaVeiculo categoria = (CategoriaVeiculo) campoCategoria.getSelectedItem();
 
-        SeguradoPessoa pessoa = rbPessoa.isSelected()
-                ? (SeguradoPessoa) comboPessoa.getSelectedItem() : null;
-        SeguradoEmpresa empresa = rbEmpresa.isSelected()
-                ? (SeguradoEmpresa) comboEmpresa.getSelectedItem() : null;
+        Segurado proprietario;
+        if (rbPessoa.isSelected()) {
+            proprietario = (Segurado) comboPessoa.getSelectedItem();
+        } else {
+            proprietario = (Segurado) comboEmpresa.getSelectedItem();
+        }
 
-        Veiculo veiculo = new Veiculo(placa, ano, empresa, pessoa, categoria);
+        Veiculo veiculo = new Veiculo(placa, ano, proprietario, categoria);
         String erro = veiculoMediator.validarVeiculo(veiculo);
 
         if (erro != null) {
@@ -300,12 +302,15 @@ public class TelaVeiculo extends JFrame {
         campoAno.setValue(Integer.valueOf(veiculo.getAno()));
         campoCategoria.setSelectedItem(veiculo.getCategoria());
 
-        if (veiculo.getProprietarioEmpresa() != null) {
+        Segurado proprietario = veiculo.getProprietario();
+        if (proprietario instanceof SeguradoEmpresa) {
+            SeguradoEmpresa empresa = (SeguradoEmpresa) proprietario;
             rbEmpresa.setSelected(true);
-            GuiUtils.selecionarSeguradoEmpresa(comboEmpresa, veiculo.getProprietarioEmpresa().getCnpj());
-        } else if (veiculo.getProprietarioPessoa() != null) {
+            GuiUtils.selecionarSeguradoEmpresa(comboEmpresa, empresa.getCnpj());
+        } else if (proprietario instanceof SeguradoPessoa) {
+            SeguradoPessoa pessoa = (SeguradoPessoa) proprietario;
             rbPessoa.setSelected(true);
-            GuiUtils.selecionarSeguradoPessoa(comboPessoa, veiculo.getProprietarioPessoa().getCpf());
+            GuiUtils.selecionarSeguradoPessoa(comboPessoa, pessoa.getCpf());
         } else {
             rbEmpresa.setSelected(true);
             comboEmpresa.setSelectedIndex(-1);
