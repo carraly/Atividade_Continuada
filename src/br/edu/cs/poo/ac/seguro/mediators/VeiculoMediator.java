@@ -40,13 +40,8 @@ public class VeiculoMediator {
             return "Categoria do ve\u00EDculo deve ser informada";
         }
 
-        boolean temEmpresa = veiculo.getProprietarioEmpresa() != null;
-        boolean temPessoa = veiculo.getProprietarioPessoa() != null;
-
-        if (!temEmpresa && !temPessoa) {
+        if (veiculo.getProprietario() == null) {
             return "Propriet\u00E1rio do ve\u00EDculo deve ser informado";
-        } else if (temEmpresa && temPessoa) {
-            return "Apenas um propriet\u00E1rio deve ser informado";
         }
         return null;
     }
