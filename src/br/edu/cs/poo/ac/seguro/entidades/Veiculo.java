@@ -1,8 +1,5 @@
 package br.edu.cs.poo.ac.seguro.entidades;
 
-import java.io.Serializable;
-import java.util.concurrent.locks.ReadWriteLock;
-
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,7 +20,14 @@ public class Veiculo implements Registro {
     
     @Deprecated
     public Veiculo(String placa, int ano, SeguradoEmpresa proprietarioEmpresa, SeguradoPessoa proprietarioPessoa, CategoriaVeiculo categoria) {
-        this(placa, ano, proprietarioEmpresa != null ? proprietarioEmpresa : proprietarioPessoa, categoria);
+        this(placa, ano, escolherProprietario(proprietarioEmpresa, proprietarioPessoa), categoria);
+    }
+
+    private static Segurado escolherProprietario(SeguradoEmpresa proprietarioEmpresa, SeguradoPessoa proprietarioPessoa) {
+        if (proprietarioEmpresa != null) {
+            return proprietarioEmpresa;
+        }
+        return proprietarioPessoa;
     }
 
     @Override

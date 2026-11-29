@@ -9,7 +9,7 @@ public class ApoliceDAO extends DAOGenerico {
     }
 
     @Override
-    public Apolice buscar(String placa) {
-        return (Apolice) super.buscar(placa);
+    public Apolice buscar(String numero) {
+        return (Apolice) super.buscar(numero);
     }
 }

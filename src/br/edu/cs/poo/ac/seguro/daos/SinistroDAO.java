@@ -9,7 +9,7 @@ public class SinistroDAO extends DAOGenerico {
     }
 
     @Override
-    public Sinistro buscar(String placa) {
-        return (Sinistro) super.buscar(placa);
+    public Sinistro buscar(String numero) {
+        return (Sinistro) super.buscar(numero);
     }
 }

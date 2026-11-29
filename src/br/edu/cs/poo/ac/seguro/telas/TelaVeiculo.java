@@ -303,11 +303,11 @@ public class TelaVeiculo extends JFrame {
         campoCategoria.setSelectedItem(veiculo.getCategoria());
 
         Segurado proprietario = veiculo.getProprietario();
-        if (proprietario instanceof SeguradoEmpresa) {
+        if (proprietario != null && proprietario.isEmpresa()) {
             SeguradoEmpresa empresa = (SeguradoEmpresa) proprietario;
             rbEmpresa.setSelected(true);
             GuiUtils.selecionarSeguradoEmpresa(comboEmpresa, empresa.getCnpj());
-        } else if (proprietario instanceof SeguradoPessoa) {
+        } else if (proprietario != null) {
             SeguradoPessoa pessoa = (SeguradoPessoa) proprietario;
             rbPessoa.setSelected(true);
             GuiUtils.selecionarSeguradoPessoa(comboPessoa, pessoa.getCpf());
